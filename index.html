@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運動会期 学級経営セルフチェック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ee; --card:#fffdf8; --ink:#2b2a27; --sub:#6b675e; --line:#e3ddcf;
+  --accent:#2f7d5b; --accent-soft:#e3f1ea; --warn:#c0772b; --warn-soft:#fbeedd;
+  --bad:#b6463c; --bad-soft:#f8e3e0; --r4:#2f7d5b; --r3:#7aa84a; --r2:#d19a3a; --r1:#c05a48;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1d1b; --card:#262724; --ink:#ecebe6; --sub:#a9a598; --line:#3a3a35;
+    --accent:#5cc095; --accent-soft:#233a30; --warn:#e3a55a; --warn-soft:#3a2f22;
+    --bad:#e27a6e; --bad-soft:#3b2623;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 80px}
+header h1{font-family:"Zen Maru Gothic",sans-serif;font-size:1.6rem;margin:0 0 4px;letter-spacing:.02em}
+header .lead{color:var(--sub);font-size:.95rem;margin:0}
+.philo{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:16px 18px;margin:20px 0}
+.philo p{margin:0}
+.philo strong{color:var(--accent)}
+.tabs{display:flex;gap:8px;margin:24px 0 16px;flex-wrap:wrap}
+.tab{flex:1 1 0;min-width:140px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;text-align:left}
+.tab .t1{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.05rem}
+.tab .t2{display:block;font-size:.78rem;color:var(--sub)}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.intro{color:var(--sub);font-size:.92rem;margin:0 0 16px}
+.scale{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--sub);margin-bottom:16px}
+.scale span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.scale .s4::before{background:var(--r4)}.scale .s3::before{background:var(--r3)}.scale .s2::before{background:var(--r2)}.scale .s1::before{background:var(--r1)}
+section.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px 10px;margin-bottom:16px}
+section.cat h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.1rem;margin:12px 0 2px}
+section.cat .cdesc{font-size:.85rem;color:var(--sub);margin:0 0 6px}
+.item{border-top:1px dashed var(--line);padding:12px 0}
+.item:first-of-type{border-top:none}
+.q{margin:0 0 8px;font-weight:500}
+.q .no{color:var(--sub);font-size:.8rem;margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:9px;padding:7px 2px;font-size:.8rem;background:var(--bg);transition:.12s}
+.opts input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.opts input[value="4"]:checked + span{background:var(--r4);border-color:var(--r4);color:#fff}
+.opts input[value="3"]:checked + span{background:var(--r3);border-color:var(--r3);color:#fff}
+.opts input[value="2"]:checked + span{background:var(--r2);border-color:var(--r2);color:#fff}
+.opts input[value="1"]:checked + span{background:var(--r1);border-color:var(--r1);color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button.main,button.ghost{font:inherit;border-radius:10px;padding:10px 18px;cursor:pointer}
+button.main{background:var(--accent);color:#fff;border:none;font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.progress{font-size:.85rem;color:var(--sub);align-self:center}
+#result{display:none;background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:18px;margin-top:8px}
+#result h2{font-family:"Zen Maru Gothic",sans-serif;margin:0 0 12px;font-size:1.2rem}
+.bar{margin:8px 0}
+.bar .lbl{display:flex;justify-content:space-between;font-size:.88rem}
+.bar .track{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px}
+.overall{font-size:.95rem;padding:12px 14px;border-radius:10px;margin:14px 0}
+.overall.good{background:var(--accent-soft)}.overall.mid{background:var(--warn-soft)}.overall.low{background:var(--bad-soft)}
+.focus h3{font-size:1rem;margin:18px 0 6px}
+.focus .fi{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;padding:10px 12px;margin:8px 0}
+.focus .fi.r1{border-left-color:var(--bad);background:var(--bad-soft)}
+.focus .fi .fq{font-weight:500;margin:0 0 4px;font-size:.92rem}
+.focus .fi .fh{margin:0;font-size:.88rem}
+.focus .fi .fh::before{content:"手立て：";font-weight:700}
+.memo label{display:block;font-weight:700;margin:18px 0 6px}
+.memo textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.note{font-size:.78rem;color:var(--sub);margin-top:10px}
+footer{margin-top:36px;font-size:.78rem;color:var(--sub);text-align:center}
+@media (max-width:480px){.opts span{font-size:.72rem;padding:7px 0}header h1{font-size:1.35rem}}
+@media print{
+  body{background:#fff;color:#000}
+  .tabs,.actions,footer .noprint{display:none}
+  section.cat,#result{break-inside:avoid;border-color:#bbb}
+  .opts span{border-color:#999}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>運動会期 学級経営セルフチェック</h1>
+    <p class="lead">学級担任のための振り返りシート（練習期間中／運動会直後／2週間後）</p>
+  </header>
+
+  <div class="philo">
+    <p>運動会は、ふだんとちがう<strong>「非日常」の体験学習</strong>です。そのねらいは、当日の出来栄えではなく、1年を通した<strong>健やかな人間性と学級の規律という「日常」をよりよくすること</strong>にあります。練習が忙しい時期ほど、日常の手ざわりを手放していないか、ときどき立ち止まって確かめましょう。</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-phase="during" aria-selected="true"><span class="t1">① 練習期間中</span><span class="t2">週1回を目安に</span></button>
+    <button class="tab" role="tab" data-phase="after" aria-selected="false"><span class="t1">② 運動会直後</span><span class="t2">当日〜3日以内</span></button>
+    <button class="tab" role="tab" data-phase="later" aria-selected="false"><span class="t1">③ 2週間後</span><span class="t2">日常に戻ったか</span></button>
+  </div>
+
+  <p class="intro" id="intro"></p>
+  <div class="scale"><span class="s4">4 できている</span><span class="s3">3 おおむね</span><span class="s2">2 あまり</span><span class="s1">1 できていない</span></div>
+
+  <form id="form"></form>
+
+  <div class="actions">
+    <button class="main" id="btnResult" type="button">結果を見る</button>
+    <button class="ghost" id="btnPrint" type="button">印刷する</button>
+    <button class="ghost" id="btnReset" type="button">この時期の回答を消す</button>
+    <span class="progress" id="progress"></span>
+  </div>
+
+  <div id="result" aria-live="polite"></div>
+
+  <footer>
+    <p>回答はこの端末のブラウザ内にだけ一時保存されます。どこにも送信・集計されません。</p>
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  during: {
+    intro: "練習が続くと、時間も体力も「運動会モード」に引っぱられます。教室の日常が保たれているかを確かめましょう。",
+    cats: [
+      { name: "日常のリズム", desc: "時程が変わっても、学級の基本の流れを崩さない", items: [
+        ["朝の会・帰りの会を、短くしても省略せずに行っている", "時間がない日は「3分版」の流れを決めておき、形だけでも毎日続ける。"],
+        ["翌日の時間割変更や練習予定を、前日のうちに子どもに伝えている", "帰りの会で黒板の端に翌日の予定を書く。見通しが落ち着きをつくる。"],
+        ["給食・清掃・係活動の手順が、練習前と同じ水準で行われている", "「運動会の日でもここは変えない」という項目を学級で確認し直す。"],
+        ["宿題・提出物の確認や返却を、ふだん通り続けている", "量を減らすなら理由を伝えて減らす。黙って確認をやめない。"]
+      ]},
+      { name: "言葉と規律", desc: "「運動会だから」で許していることはないか", items: [
+        ["練習の疲れや興奮を理由に、言葉づかいの乱れを見過ごしていない", "気になる言葉はその場で短く正す。後でまとめて叱るより効果的。"],
+        ["整列・移動・話を聞く姿勢のけじめが、教室でも保たれている", "運動場で身につけた「集合の速さ」を教室でもほめ、つなげる。"],
+        ["自分が大声や威圧で子どもを動かす場面が増えていない", "指示は「先に目を合わせてから、短く一度」。声量より間（ま）を使う。"],
+        ["「運動会が終わるまでは仕方ない」と自分に言い聞かせていない", "そう思った場面をメモし、終わった後に何を戻すかを先に決めておく。"]
+      ]},
+      { name: "一人一人を見る", desc: "集団演技の陰で見えにくくなる子どもはいないか", items: [
+        ["運動が苦手な子・目立たない子の表情や様子を把握している", "毎日2〜3人ずつ「今日よく見る子」を決め、名簿にチェックする。"],
+        ["暑さ・疲労・けがなど、体調の変化を毎日確かめている", "朝の健康観察に「きのうの練習の疲れ」の一言を加える。"],
+        ["練習で注意された子に、あとで声をかけてフォローしている", "叱られた日のうちに、別の場面で一つよいところを伝える。"],
+        ["係・役割・出番がなく、居場所を感じにくい子がいない", "応援・用具・記録など、全員に「自分の仕事」があるか確かめる。"]
+      ]},
+      { name: "目的の共有", desc: "何のための練習かを、子どもの言葉にできているか", items: [
+        ["運動会で何を学ぶか・どんな学級になりたいかを、子どもと言葉にしている", "学級目標とつなげた「運動会のめあて」を掲示し、練習の前後に振り返る。"],
+        ["勝ち負けや出来栄えだけで、子どもを評価していない", "結果ではなく「協力」「工夫」「あきらめなかった」場面を具体的に取り上げる。"],
+        ["練習後に、短くても振り返りの時間をとっている", "「よかったこと一つ・次に直すこと一つ」を隣の人と話す1分で十分。"]
+      ]},
+      { name: "担任自身", desc: "先生の余裕が、学級の空気になる", items: [
+        ["授業の準備が、練習の忙しさで手薄になっていない", "この期間の授業は「型」を決めて準備の負担を下げる。"],
+        ["学年の先生と、指導の方針や声のかけ方をそろえている", "学年で「これは許さない」を3つだけ確認し合う。"],
+        ["自分の疲れや苛立ちを自覚し、必要なら同僚に相談できている", "疲れているときほど、指示を減らし、ほめる回数を意識して増やす。"]
+      ]}
+    ]
+  },
+  after: {
+    intro: "運動会の体験は、言葉にしてはじめて学びになります。「非日常」から「日常」へつなぎ直す数日間です。",
+    cats: [
+      { name: "体験の言語化", desc: "やりっぱなしで終わらせない", items: [
+        ["運動会の振り返りを書く・話す時間をとった", "作文だけでなく、付箋やカードで短く書かせてもよい。全員の声を拾う。"],
+        ["結果よりも、過程や友だちとの関わりに目を向けさせた", "「どんな場面で、だれに助けられたか」を問いかける。"],
+        ["運動会で学んだことを「これからの教室で何に生かすか」につなげた", "振り返りの最後に「明日からの自分」を一文書かせ、掲示する。"]
+      ]},
+      { name: "承認と受け止め", desc: "一人一人の頑張りが届いているか", items: [
+        ["一人一人の頑張りを、具体的な場面で認めた", "一人一言の短いメッセージや、通信で名前を挙げて紹介する。"],
+        ["係・用具・応援など、目立たない役割の働きも取り上げた", "当日の裏方の写真や記録を学級で共有する。"],
+        ["負けた・うまくいかなかった子の悔しさを受け止めた", "悔しさを否定せず「それだけ本気だった」と価値づける。"]
+      ]},
+      { name: "日常への切り替え", desc: "けじめをつけて、教室を取り戻す", items: [
+        ["「明日から通常の生活に戻る」と、はっきり子どもに伝えた", "運動会の翌日の朝の会で、戻すルールを具体的に確認する。"],
+        ["教室の環境（掲示・机の整頓・落とし物など）を整え直した", "学級全員で5分の「教室リセット」の時間をとる。"],
+        ["授業の開始・終了の時刻を守る状態に戻した", "チャイム着席を初日から丁寧にほめ、定着させる。"]
+      ]},
+      { name: "担任自身の振り返り", desc: "自分の指導も体験学習の一部", items: [
+        ["自分の練習中の指導（言葉・叱り方・時間の使い方）を振り返った", "よかったこと・次は変えたいことを一つずつ書き残す。"],
+        ["学年で振り返りを共有し、次の行事に生かす点を話し合った", "来年度の担当者に残す引き継ぎメモにしておく。"]
+      ]}
+    ]
+  },
+  later: {
+    intro: "行事の本当の成果は、2週間後の「ふつうの一日」に表れます。学級の日常がよくなっているかを確かめましょう。",
+    cats: [
+      { name: "日常の定着", desc: "運動会前の状態に戻った、またはそれ以上になったか", items: [
+        ["授業の開始・終了、話の聞き方がふだんの状態に戻っている", "戻っていなければ、一つだけ重点を決めて1週間取り組む。"],
+        ["言葉づかいや友だちへの接し方が落ち着いている", "気になる言葉を学級で取り上げ、「どう言いかえるか」を考える。"],
+        ["給食・清掃・係活動が自分たちで回っている", "当番表を子どもに見直させ、自治を任せる場面を増やす。"],
+        ["忘れ物・提出物の状況がふだんの水準に戻っている", "個別に声をかけ、家庭と連携が必要な子を把握する。"]
+      ]},
+      { name: "行事の学びの広がり", desc: "非日常で育った力が、日常の中で生きているか", items: [
+        ["運動会で育った協力や役割意識が、ふだんの場面でも見られる", "見つけたらその場で「運動会のときと同じだね」と価値づける。"],
+        ["運動会の学びを、次の行事や学期の目標につなげている", "学級目標の振り返りに、運動会の体験を位置づける。"],
+        ["運動会の体験が、学級の「共通の言葉」や合言葉として残っている", "がんばった場面の写真や言葉を掲示し、ときどき話題にする。"]
+      ]},
+      { name: "人間関係", desc: "行事の後に見えてくる変化を捉える", items: [
+        ["行事中に生まれたトラブルや関係の変化を把握している", "休み時間の過ごし方を数日観察し、グループの変化を確かめる。"],
+        ["学級の中で孤立している子がいないか確かめている", "生活アンケートや短い面談で、子どもの声を直接聞く。"],
+        ["子どもが困ったことを担任に話せる関係ができている", "日記やひとことカードなど、話しやすい窓口を用意する。"]
+      ]},
+      { name: "担任自身", desc: "次の一手を持っているか", items: [
+        ["今の学級の状態を、自分の言葉で一文にまとめられる", "「今の学級は〇〇で、次は△△を育てたい」と書いてみる。"],
+        ["気になることを、同僚や学年主任に相談できている", "一人で抱えず、学年会で一つだけ話題に出す。"]
+      ]}
+    ]
+  }
+};
+const LABELS = ["できている","おおむね","あまり","できていない"];
+const VALUES = [4,3,2,1];
+let phase = "during";
+
+function storeGet(){ try{ return JSON.parse(localStorage.getItem("udk-check")||"{}"); }catch(e){ return {}; } }
+function storeSet(obj){ try{ localStorage.setItem("udk-check", JSON.stringify(obj)); }catch(e){} }
+let store = storeGet();
+
+function render(){
+  const d = DATA[phase];
+  document.getElementById("intro").textContent = d.intro;
+  const saved = store[phase] || {};
+  const form = document.getElementById("form");
+  let html = "", n = 0;
+  d.cats.forEach((c,ci)=>{
+    html += `<section class="cat"><h2>${c.name}</h2><p class="cdesc">${c.desc}</p>`;
+    c.items.forEach((it,ii)=>{
+      n++;
+      const key = `${ci}-${ii}`;
+      html += `<div class="item"><p class="q"><span class="no">${n}</span>${it[0]}</p><div class="opts" role="radiogroup">`;
+      VALUES.forEach((v,vi)=>{
+        const chk = saved[key]==v ? "checked" : "";
+        html += `<label><input type="radio" name="${key}" value="${v}" ${chk}><span>${LABELS[vi]}</span></label>`;
+      });
+      html += `</div></div>`;
+    });
+    html += `</section>`;
+  });
+  html += `<div class="memo"><label for="memo">気づき・次の一手（メモ）</label><textarea id="memo" placeholder="例：練習後の言葉づかいが気になる。帰りの会で一言振り返りを入れる。">${escapeHtml((store.memo||{})[phase]||"")}</textarea></div>`;
+  form.innerHTML = html;
+  document.getElementById("result").style.display = "none";
+  updateProgress();
+}
+function escapeHtml(s){ return s.replace(/[&<>"]/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])); }
+
+function total(){ return DATA[phase].cats.reduce((a,c)=>a+c.items.length,0); }
+function answered(){ return Object.keys(store[phase]||{}).length; }
+function updateProgress(){ document.getElementById("progress").textContent = `回答 ${answered()} / ${total()}`; }
+
+document.getElementById("form").addEventListener("change", e=>{
+  if(e.target.type==="radio"){
+    store[phase] = store[phase] || {};
+    store[phase][e.target.name] = Number(e.target.value);
+    storeSet(store); updateProgress();
+  }
+});
+document.getElementById("form").addEventListener("input", e=>{
+  if(e.target.id==="memo"){
+    store.memo = store.memo || {};
+    store.memo[phase] = e.target.value; storeSet(store);
+  }
+});
+
+function colorFor(p){ return p>=80 ? "var(--r4)" : p>=65 ? "var(--r3)" : p>=50 ? "var(--r2)" : "var(--r1)"; }
+
+function showResult(){
+  const d = DATA[phase], saved = store[phase]||{};
+  const res = document.getElementById("result");
+  if(answered()===0){ res.style.display="block"; res.innerHTML = "<p>まだ回答がありません。当てはまるものを選んでください。</p>"; return; }
+  let bars = "", sum = 0, cnt = 0, focus = [];
+  d.cats.forEach((c,ci)=>{
+    let s=0,k=0;
+    c.items.forEach((it,ii)=>{
+      const v = saved[`${ci}-${ii}`];
+      if(v){ s+=v; k++; if(v<=2) focus.push({q:it[0],h:it[1],v,cat:c.name}); }
+    });
+    if(k){
+      const p = Math.round((s/k-1)/3*100);
+      sum+=s; cnt+=k;
+      bars += `<div class="bar"><div class="lbl"><span>${c.name}</span><span>${(s/k).toFixed(1)} / 4</span></div><div class="track"><div class="fill" style="width:${Math.max(p,4)}%;background:${colorFor(p)}"></div></div></div>`;
+    } else {
+      bars += `<div class="bar"><div class="lbl"><span>${c.name}</span><span>未回答</span></div><div class="track"></div></div>`;
+    }
+  });
+  const avg = sum/cnt;
+  const msg = {
+    during: [ "日常のリズムがよく保たれています。この状態を運動会当日まで続けましょう。",
+              "おおむね保たれていますが、ゆるみの芽が見えます。下の項目から一つだけ手をつけましょう。",
+              "運動会モードに日常が押されています。まず「毎日これだけは変えない」を一つ決め直しましょう。"],
+    after:  [ "体験を学びにつなぎ、日常へ切り替える準備ができています。",
+              "振り返りや切り替えに、もう一歩の余地があります。下の項目を今週中に。",
+              "非日常のまま流れていく心配があります。まずは振り返りの時間と「明日から戻す」宣言を。"],
+    later:  [ "運動会の体験が、学級の日常をよくする力になっています。次の行事へつなげましょう。",
+              "日常はおおむね戻っています。気になる項目に絞って、あと1〜2週間取り組みましょう。",
+              "日常の立て直しが必要な状態です。一人で抱えず、学年で相談しながら重点を一つに絞りましょう。"]
+  }[phase];
+  const cls = avg>=3.3 ? "good" : avg>=2.6 ? "mid" : "low";
+  const m = avg>=3.3 ? msg[0] : avg>=2.6 ? msg[1] : msg[2];
+  focus.sort((a,b)=>a.v-b.v);
+  let fhtml = "";
+  if(focus.length){
+    fhtml = `<div class="focus"><h3>見直したい項目と手立て（${focus.length}件）</h3>` +
+      focus.map(f=>`<div class="fi r${f.v}"><p class="fq">【${f.cat}】${f.q}</p><p class="fh">${f.h}</p></div>`).join("") + `</div>`;
+  } else {
+    fhtml = `<div class="focus"><h3>見直したい項目</h3><p>「あまり」「できていない」の項目はありませんでした。</p></div>`;
+  }
+  const unans = total()-answered();
+  res.innerHTML = `<h2>${document.querySelector('.tab[aria-selected="true"] .t1').textContent} の結果</h2>${bars}
+    <div class="overall ${cls}">全体平均 <strong>${avg.toFixed(1)}</strong> / 4　${m}</div>${fhtml}
+    ${unans? `<p class="note">※未回答の項目が ${unans} 件あります。</p>`:""}
+    <p class="note">このチェックは点数を競うものではありません。すべてを一度に直そうとせず、「次の一週間で一つ」を選ぶことをおすすめします。</p>`;
+  res.style.display = "block";
+  res.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+document.getElementById("btnResult").addEventListener("click", showResult);
+document.getElementById("btnPrint").addEventListener("click", ()=>{ window.print(); });
+document.getElementById("btnReset").addEventListener("click", ()=>{
+  if(!confirm("この時期の回答とメモを消しますか？")) return;
+  delete store[phase]; if(store.memo) delete store.memo[phase]; storeSet(store); render();
+});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click", ()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected","false"));
+  t.setAttribute("aria-selected","true"); phase = t.dataset.phase; render();
+}));
+render();
+</script>
+</body>
+</html>
